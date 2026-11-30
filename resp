@@ -1,18 +1,4 @@
-I've added item 2 to [Docs/ActionFeelTestList.md](Docs/ActionFeelTestList.md) as a new entry, "连段收益", under 手感项. It covers how damage works now, the timing figures, what to tune and how to judge it.
-
-**Putting it on a public web address: yes, it would take a long time.** It isn't something you can build right away, because the game currently only runs fully inside the Unity editor. The WebGL build module is installed, but the code needs changes first:
-
-1. **The character has no moves outside the editor.** Your move config, the effect library and the music settings are read straight from the `Characters/` and `MechaLoadouts/` folders. A web page has no file access, so the character can't act.
-2. **No sounds or effects outside the editor.** They're loaded through editor-only tools, and the build only includes assets that are directly referenced in the scene. The effect pack alone is 3.5 GB, so the effects would have to be specially packaged.
-3. **Some movement data is read with editor-only tools** (how far each move carries the body), so builds need a stored copy.
-4. **No scenes are set up for the build** in Build Settings.
-
-**Rough time estimate:**
-- Code changes so a build has the moves, sounds and effects, plus checking it: about 1 day for me, and it touches loading code outside the sandbox, so I'd want your go-ahead first.
-- Switching Unity to the WebGL platform: about 7 GB of assets get reimported, roughly 1–3 hours the first time. During that the editor can't be used, and the platform switch also changes project settings.
-- Each web build: about 15–40 minutes. A page this heavy (dozens of zombies plus effects) may also run slowly in a browser.
-- Hosting: putting it on itch.io as a private link is quick, but uploading means publishing it, so I'd ask you before doing that.
-
-**Licences:** the bought animation, monster and effect packs would be distributed inside a public build. Store licences usually allow this in a finished game, but per AGENTS.md this is something you decide.
-
-**My suggestion:** if you just want a friend to try it soon, use remote play. Parsec, or Steam Remote Play Together with the game added as a non-Steam game, lets them play on your machine with no code changes and is ready in a few minutes. If you want a version you can send them, a Windows zip skips the WebGL platform switch and the slow browser builds. It still needs the code changes, so it's about half the time of the web route. Want me to start on either?
+我觉得目前这个玩法最大的问题是这个：在快节奏战斗里，我其实不太想去右下角细看第 3 颗、第 4 颗是什么，这个左轮枪设定很酷，但是在时机体验中，目前看起来很鸡肋，甚至影响了挥砍的战斗体验。
+1. 注意力冲突（动作游戏的大忌）
+2. “顺序不可控”和“动作手感”脱节
+3. 枪头设定没真正参与“动作表达”
